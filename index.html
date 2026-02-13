@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TENET. | Defining Visual Authority</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@100;300&display=swap" rel="stylesheet">
+    <style>
+        /* 基礎設置：權力色彩系統 */
+        :root {
+            --parchment: #F3EFE6; /* 羊皮紙白 */
+            --charcoal: #1C1C1C;  /* 煤炭黑 */
+            --stone: #D8D2C8;     /* 暖石灰 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--parchment);
+            color: var(--charcoal);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* 增加微小的雜訊質感 */
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        /* 滾動平滑 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 第一屏：Presence */
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10% 8%;
+        }
+
+        .hero {
+            justify-content: space-between;
+        }
+
+        .brand-name {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 0.5rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .sub-headline {
+            font-family: 'Inter', sans-serif;
+            font-weight: 100;
+            font-size: 0.9rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            opacity: 0.8;
+        }
+
+        /* 第二屏：The Edge (三句刀口文案) */
+        .manifesto-text {
+            font-size: 2.2rem;
+            font-style: italic;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .manifesto-line {
+            margin-bottom: 2rem;
+            display: block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .manifesto-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 第三屏：The Philosophy (服務哲學) */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+        }
+
+        .phil-item h3 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .phil-item p {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            opacity: 0.7;
+        }
+
+        /* 第四屏：Initiate (表單) */
+        .contact-form {
+            max-width: 500px;
+        }
+
+        .input-group {
+            margin-bottom: 2.5rem;
+        }
+
+        label {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(28, 28, 28, 0.3);
+            padding: 0.5rem 0;
+            color: var(--charcoal);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            outline: none;
+            transition: border-color 0.5s;
+        }
+
+        input:focus {
+            border-bottom: 1px solid var(--charcoal);
+        }
+
+        .submit-btn {
+            background: none;
+            border: 1px solid var(--charcoal);
+            padding: 1rem 3rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--charcoal);
+            color: var(--parchment);
+        }
+
+        /* 動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .brand-name { font-size: 2.5rem; }
+            .manifesto-text { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div>
+            <h1 class="brand-name">TENET.</h1>
+            <p class="sub-headline">Defining Visual Authority</p>
+        </div>
+    </section>
+
+    <section id="manifesto">
+        <div class="manifesto-text">
+            <span class="manifesto-line">Standard over Trends.</span>
+            <span class="manifesto-line">Position over Presence.</span>
+            <span class="manifesto-line">Selected by Intent, Not Budget.</span>
+        </div>
+    </section>
+
+    <section>
+        <div class="philosophy-grid">
+            <div class="phil-item">
+                <h3>01. Identity as Strategy</h3>
+                <p>我們不只是設計 Logo，我們在設計妳的商業主權。每一處線條都是為了鞏固妳的市場地位。</p>
+            </div>
+            <div class="phil-item">
+                <h3>02. Systems over Aesthetics</h3>
+                <p>美感是基本需求，系統才是權力核心。我們建立一套不隨時間流逝而崩塌的視覺法典。</p>
+            </div>
+            <div class="phil-item">
+                <h3>03. Authority by Design</h3>
+                <p>真正的權威不需要解釋。透過極致的克制與留白，讓客戶在進門前就學會敬畏。</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="contact-form">
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" placeholder="...">
+            </div>
+            <div class="input-group">
+                <label>Brand / Company</label>
+                <input type="text" placeholder="...">
+            </div>
+            <div class="input-group">
+                <label>What standard are you aiming to set?</label>
+                <textarea rows="1" placeholder="..."></textarea>
+            </div>
+            <button class="submit-btn">PROCEED</button>
+        </div>
+    </section>
+
+    <script>
+        // 簡單的滾動監測動畫
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const lines = entry.target.querySelectorAll('.manifesto-line');
+                    lines.forEach((line, index) => {
+                        setTimeout(() => {
+                            line.classList.add('visible');
+                        }, index * 500);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.querySelector('#manifesto'));
+// 在原本的 script 標籤內加入
+const form = document.querySelector('form');
+const submitBtn = document.querySelector('.submit-btn');
+
+form.onsubmit = async (e) => {
+    e.preventDefault();
+    submitBtn.innerText = "PROCESSING...";
+    submitBtn.disabled = true;
+
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+        // 成功後的視覺轉換
+        form.innerHTML = `
+            <div style="animation: fadeIn 2s ease-in-out;">
+                <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; letter-spacing: 0.1rem;">
+                    Your intent has been recorded.<br>
+                    Expect a response if the standard aligns.
+                </p>
+            </div>
+        `;
+    } else {
+        submitBtn.innerText = "ERROR. TRY AGAIN.";
+        submitBtn.disabled = false;
+    }
+};
+
+    </script>
+</body>
+</html>
